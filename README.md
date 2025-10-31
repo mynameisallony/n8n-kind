@@ -4,6 +4,23 @@ Este projeto configura um cluster Kind (Kubernetes in Docker) com n8n para autom
 
 ## 🚀 Deploy Completo
 
+### 🔧 Comandos Úteis
+
+```bash
+# Parar o cluster
+kind delete cluster --name n8n-cluster
+
+# Recriar o cluster
+kind create cluster --config kind-config.yaml --name n8n-cluster
+
+# Aplicar manifests
+kubectl apply -f namespace.yaml
+kubectl apply -f configmap.yaml -f pvc.yaml -f deployment.yaml -f service.yaml -f ingress.yaml
+
+# Instalar NGINX Ingress
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+```
+
 O deploy do n8n no Kind Kubernetes foi realizado com sucesso! 
 
 ### Arquivos Criados
